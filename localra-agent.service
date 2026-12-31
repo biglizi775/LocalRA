@@ -1,0 +1,17 @@
+[Unit]
+Description=LocalRA controlled response agent
+After=localra.service
+Wants=localra.service
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/root/localra-agent
+EnvironmentFile=/root/localra-agent/agent.env
+ExecStart=/usr/bin/python3 /root/localra-agent/agent.py
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

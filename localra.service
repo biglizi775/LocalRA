@@ -1,0 +1,19 @@
+[Unit]
+Description=LocalRA offline incident response platform
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/root/localra
+Environment=LOCALRA_HOST=0.0.0.0
+Environment=LOCALRA_PORT=4175
+Environment=LOCALRA_DATA_DIR=/root/localra/data
+ExecStart=/usr/bin/python3 /root/localra/server.py
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target
